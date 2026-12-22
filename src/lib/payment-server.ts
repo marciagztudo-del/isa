@@ -11,6 +11,12 @@ export const PAYMENT_PLANS = {
 
 export type PaymentPlanId = keyof typeof PAYMENT_PLANS;
 
+export function getSmokePayApiKey() {
+  const value = process.env.SMOKEPAY_API_KEY;
+  if (!value) throw new Error("Configuração da SmokePay ausente no servidor.");
+  return value;
+}
+
 function getSupabaseSecret() {
   const value = process.env.ISA_SUPABASE_SECRET_KEY;
   if (!value) throw new Error("Configuração do Supabase ausente no servidor.");
@@ -36,7 +42,9 @@ export async function supabaseRequest<T>(
     throw new Error("Não foi possível acessar o registro do pagamento.");
   }
   if (response.status === 204) return undefined as T;
-  return (await response.json()) as T;
+  const responseText = await response.text();
+  if (!responseText) return undefined as T;
+  return JSON.parse(responseText) as T;
 }
 
 export function jsonResponse(data: unknown, status = 200) {
