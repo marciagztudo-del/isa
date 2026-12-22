@@ -2,7 +2,6 @@ import { useState } from "react";
 import { BadgeCheck, Clapperboard, Heart, Image as ImageIcon, Lock } from "lucide-react";
 
 import type { SiteContent, StatIcon } from "@/content/types";
-import { SocialIcon } from "./SocialIcon";
 
 const statIcons: Record<StatIcon, typeof Lock> = {
   fotos: ImageIcon,
@@ -11,10 +10,11 @@ const statIcons: Record<StatIcon, typeof Lock> = {
   curtidas: Heart,
 };
 
-type Props = Pick<SiteContent, "profile" | "stats" | "socials">;
+type Props = Pick<SiteContent, "profile" | "stats">;
 
-export function ProfileHeader({ profile, stats, socials }: Props) {
+export function ProfileHeader({ profile, stats }: Props) {
   const [expanded, setExpanded] = useState(false);
+  const [liked, setLiked] = useState(false);
 
   return (
     <header>
@@ -39,8 +39,17 @@ export function ProfileHeader({ profile, stats, socials }: Props) {
               const Icon = statIcons[stat.icon];
               return (
                 <li key={stat.icon} className="flex items-center gap-1.5" title={stat.label}>
-                  <Icon className="size-4" aria-hidden />
-                  <span>{stat.value}</span>
+                  {stat.icon === "curtidas" ? (
+                    <button type="button" onClick={() => setLiked((value) => !value)} aria-pressed={liked} aria-label={liked ? "Remover curtida" : "Curtir perfil"} className="flex items-center gap-1.5 rounded-md transition-colors hover:text-rose-500">
+                      <Icon className={`size-4 ${liked ? "fill-rose-500 text-rose-500" : ""}`} aria-hidden />
+                      <span>{stat.value}</span>
+                    </button>
+                  ) : (
+                    <>
+                      <Icon className="size-4" aria-hidden />
+                      <span>{stat.value}</span>
+                    </>
+                  )}
                   <span className="sr-only">{stat.label}</span>
                 </li>
               );
@@ -70,23 +79,7 @@ export function ProfileHeader({ profile, stats, socials }: Props) {
           {expanded ? profile.readLessLabel : profile.readMoreLabel}
         </button>
 
-        {socials.length > 0 && (
-          <ul className="mt-4 flex gap-3">
-            {socials.map((social) => (
-              <li key={social.network}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex size-9 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                >
-                  <SocialIcon network={social.network} className="size-[1.15rem]" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+}
       </div>
     </header>
   );
