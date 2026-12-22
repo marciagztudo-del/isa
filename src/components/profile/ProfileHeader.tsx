@@ -32,7 +32,7 @@ export function ProfileHeader({ profile, stats }: Props) {
           <img
             src={profile.avatar.src}
             alt={profile.avatar.alt}
-            className="relative z-10 -mt-12 size-24 shrink-0 rounded-full object-cover ring-4 ring-card sm:-mt-14 sm:size-28"
+            className="size-24 shrink-0 rounded-full object-cover ring-4 ring-card sm:size-28"
           />
           <ul className="flex min-w-0 flex-wrap justify-end gap-x-4 gap-y-1 pb-1 text-sm text-foreground/80">
             {stats.map((stat) => {
