@@ -22,6 +22,7 @@ export type MediaItem = {
   kind: MediaKind;
   access: MediaAccess;
   image?: ImageContent;
+  video?: string;
 };
 
 export type Post = {
