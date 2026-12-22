@@ -4,20 +4,21 @@ import { Minus, Plus } from "lucide-react";
 
 import { ContentTabs } from "@/components/profile/ContentTabs";
 import { MediaGrid } from "@/components/profile/MediaGrid";
+import { PaymentCheckout } from "@/components/profile/PaymentCheckout";
 import { PostFeed } from "@/components/profile/PostFeed";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { SubscriptionPlans } from "@/components/profile/SubscriptionPlans";
 import { site } from "@/content/site";
-import type { ContentTab, MediaFilter } from "@/content/types";
+import type { ContentTab, MediaFilter, Plan } from "@/content/types";
 
 const tabs: ContentTab[] = ["postagens", "midias"];
 const filters: MediaFilter[] = ["todos", "fotos", "videos", "pagos"];
 
 const faqs = [
-  { question: "É sigiloso? Como aparece na fatura?", answer: "Antes de concluir qualquer pagamento, confira as informações exibidas pelo próprio meio de pagamento. No momento, o checkout deste site ainda está em preparação." },
-  { question: "Quando tenho acesso depois do pagamento?", answer: "A liberação automática ainda não está ativa neste site. Os botões de assinatura informam que o pagamento está em preparação." },
-  { question: "A assinatura tem renovação automática?", answer: "Não há renovação automática configurada no site neste momento. Confira sempre as condições apresentadas pelo meio de pagamento antes de contratar." },
-  { question: "Como funciona cancelamento ou reembolso?", answer: "As condições de cancelamento e reembolso ainda não foram publicadas. Elas deverão ser apresentadas claramente antes de qualquer contratação." },
+  { question: "É sigiloso? Como aparece na fatura?", answer: "O pagamento é feito por PIX pela SmokePay. Confira os dados exibidos pelo aplicativo do seu banco antes de confirmar." },
+  { question: "Quando tenho acesso depois do pagamento?", answer: "Assim que a SmokePay confirmar o pagamento, o link de acesso ao Telegram será liberado nesta página." },
+  { question: "A assinatura tem renovação automática?", answer: "Não. Os planos são pagamentos únicos, sem renovação automática." },
+  { question: "Como funciona cancelamento ou reembolso?", answer: "Em caso de dúvidas sobre cancelamento ou reembolso, entre em contato pelo canal de atendimento informado pela responsável pelo perfil." },
 ];
 
 function FrequentlyAskedQuestions() {
@@ -64,6 +65,14 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { aba = "postagens", filtro = "todos" } = Route.useSearch();
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+  const plans = [...site.subscriptions.plans, ...site.promotions.plans];
+
+  const openCheckout = (plan: Plan | null = null) => {
+    setSelectedPlan(plan);
+    setCheckoutOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-background px-3 py-4 sm:py-8">
@@ -73,7 +82,7 @@ function Index() {
           <SubscriptionPlans
             subscriptions={site.subscriptions}
             promotions={site.promotions}
-            checkoutNotice={site.checkoutNotice}
+            onSelectPlan={(plan) => openCheckout(plan)}
           />
         </div>
 
@@ -87,6 +96,7 @@ function Index() {
               lockedLabel={site.lockedLabel}
               unlockCta={site.unlockCta}
               emptyLabel={site.emptyLabel}
+              onUnlock={() => openCheckout()}
             />
           ) : (
             <PostFeed
@@ -95,12 +105,20 @@ function Index() {
               lockedLabel={site.lockedLabel}
               unlockCta={site.unlockCta}
               emptyLabel={site.emptyLabel}
+              onUnlock={() => openCheckout()}
             />
           )}
         </div>
 
         <FrequentlyAskedQuestions />
       </main>
+
+      <PaymentCheckout
+        open={checkoutOpen}
+        onOpenChange={setCheckoutOpen}
+        plans={plans}
+        initialPlan={selectedPlan}
+      />
 
       <footer className="mx-auto mt-8 max-w-[45rem] pb-4 text-center text-xs text-muted-foreground">
         {site.footer.text}
