@@ -37,7 +37,7 @@ function Index() {
     <div className="min-h-screen bg-background px-3 py-4 sm:py-8">
       <main className="mx-auto flex max-w-[45rem] flex-col gap-4">
         <div className="rounded-[1.75rem] border border-border bg-card shadow-card">
-          <ProfileHeader profile={site.profile} stats={site.stats} socials={site.socials} />
+          <ProfileHeader profile={site.profile} stats={site.stats} />
           <SubscriptionPlans
             subscriptions={site.subscriptions}
             promotions={site.promotions}
