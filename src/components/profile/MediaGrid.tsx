@@ -1,13 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { Play, Lock } from "lucide-react";
 import type { MediaFilter, SiteContent } from "@/content/types";
-import { scrollToPlans } from "./LockedPlaceholder";
 
-type Props = Pick<SiteContent, "filters" | "lockedLabel" | "unlockCta" | "emptyLabel"> & { filter: MediaFilter };
+type Props = Pick<SiteContent, "filters" | "lockedLabel" | "unlockCta" | "emptyLabel"> & {
+  filter: MediaFilter;
+  onUnlock: () => void;
+};
 const filterOrder: MediaFilter[] = ["todos", "fotos", "videos", "pagos"];
 const counts: Record<MediaFilter, number> = { todos: 561, fotos: 181, videos: 380, pagos: 12 };
 
-export function MediaGrid({ filters, filter, lockedLabel, unlockCta }: Props) {
+export function MediaGrid({ filters, filter, lockedLabel, unlockCta, onUnlock }: Props) {
   const total = counts[filter];
   return (
     <div>
@@ -25,7 +27,7 @@ export function MediaGrid({ filters, filter, lockedLabel, unlockCta }: Props) {
           const isVip = index % 3 === 2;
           return (
             <li key={`${filter}-${index}`} className="relative aspect-square">
-              <button type="button" onClick={scrollToPlans} title={unlockCta} aria-label={`${lockedLabel}. ${unlockCta}`} className="relative block size-full overflow-hidden rounded-sm bg-[#eee7df] transition-opacity hover:opacity-90">
+              <button type="button" onClick={onUnlock} title={unlockCta} aria-label={`${lockedLabel}. ${unlockCta}`} className="relative block size-full overflow-hidden rounded-sm bg-[#eee7df] transition-opacity hover:opacity-90">
                 <span className="absolute inset-0 flex items-center justify-center">
                   <span className="absolute aspect-square w-[115%] rounded-full border-[6px] border-white/20" aria-hidden />
                   <Lock className="relative size-10 text-slate-500" strokeWidth={1.6} aria-hidden />
