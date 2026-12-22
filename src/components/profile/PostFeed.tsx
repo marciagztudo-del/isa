@@ -1,10 +1,11 @@
 import type { SiteContent } from "@/content/types";
 import { Lock } from "lucide-react";
-import { scrollToPlans } from "./LockedPlaceholder";
 
-type Props = Pick<SiteContent, "posts" | "profile" | "lockedLabel" | "unlockCta" | "emptyLabel">;
+type Props = Pick<SiteContent, "posts" | "profile" | "lockedLabel" | "unlockCta" | "emptyLabel"> & {
+  onUnlock: () => void;
+};
 
-export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel }: Props) {
+export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel, onUnlock }: Props) {
   if (posts.length === 0) {
     return <p className="px-6 py-10 text-center text-sm text-muted-foreground">{emptyLabel}</p>;
   }
@@ -31,7 +32,7 @@ export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel }:
               )}
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-black/25 p-5">
                 <Lock className="size-14 text-white drop-shadow" strokeWidth={2.2} aria-hidden />
-                <button type="button" onClick={scrollToPlans} className="rounded-full bg-accent px-7 py-3 text-sm font-bold text-accent-foreground shadow-lg transition-transform hover:scale-[1.02]">
+                <button type="button" onClick={onUnlock} className="rounded-full bg-accent px-7 py-3 text-sm font-bold text-accent-foreground shadow-lg transition-transform hover:scale-[1.02]">
                   🔒 Desbloquear Conteúdo
                 </button>
                 <span className="sr-only">{lockedLabel}</span>
@@ -41,7 +42,7 @@ export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel }:
           )}
           <p className="px-4 py-4 text-[0.95rem] leading-relaxed text-foreground/90 sm:px-6">{post.text}</p>
           <div className="border-t border-border px-4 py-3 sm:px-6">
-            <button type="button" onClick={scrollToPlans} className="text-sm font-medium text-accent-foreground hover:underline">{unlockCta}</button>
+            <button type="button" onClick={onUnlock} className="text-sm font-medium text-accent-foreground hover:underline">{unlockCta}</button>
           </div>
         </li>
       ))}
