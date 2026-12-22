@@ -9,9 +9,11 @@ export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel }:
     return <p className="px-6 py-10 text-center text-sm text-muted-foreground">{emptyLabel}</p>;
   }
 
+  const orderedPosts = [...posts].sort((a, b) => Number(b.video === "/images/upload.mp4") - Number(a.video === "/images/upload.mp4"));
+
   return (
     <ul className="divide-y divide-border">
-      {posts.map((post) => (
+      {orderedPosts.map((post) => (
         <li key={post.id} className="px-0 py-0">
           <div className="flex items-center gap-3 px-4 py-4 sm:px-6">
             <img src={profile.avatar.src} alt="" loading="lazy" className="size-10 shrink-0 rounded-full object-cover" />
