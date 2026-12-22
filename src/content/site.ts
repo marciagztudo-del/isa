@@ -28,7 +28,7 @@ export const site: SiteContent = {
     name: "Isadora Gauchinha",
     handle: "@isadoragauchinha",
     verified: true,
-    avatar: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350927_y.jpg", alt: "Foto de perfil de Isadora Gauchinha" },
+    avatar: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350927_y.jpg?v=2", alt: "Foto de perfil de Isadora Gauchinha" },
     cover: { src: coverImage, alt: "Colinas da Serra Gaúcha ao entardecer" },
     bio: "Oi, meu amor 💕 Esse é o meu perfil exclusivo, com os conteúdos inéditos que não mostro nas redes. Aqui você acompanha de pertinho a minha rotina, os bastidores dos ensaios e tudo o que eu preparo só para quem assina. Vem comigo!",
     readMoreLabel: "Ler mais",
