@@ -1,30 +1,22 @@
 import { useState } from "react";
 import { ChevronUp } from "lucide-react";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import type { Plan, SiteContent } from "@/content/types";
-import { formatPrice } from "@/content/media-filter";
 import { PlanButton } from "./PlanButton";
 
-type Props = Pick<SiteContent, "subscriptions" | "promotions" | "checkoutNotice">;
+type Props = Pick<SiteContent, "subscriptions" | "promotions"> & {
+  onSelectPlan: (plan: Plan) => void;
+};
 
-export function SubscriptionPlans({ subscriptions, promotions, checkoutNotice }: Props) {
+export function SubscriptionPlans({ subscriptions, promotions, onSelectPlan }: Props) {
   const [promosOpen, setPromosOpen] = useState(true);
-  const [selected, setSelected] = useState<Plan | null>(null);
 
   return (
     <section id="assinaturas" className="scroll-mt-6 px-4 pb-6 pt-5 sm:px-6">
       <h2 className="mb-2 font-medium">{subscriptions.title}</h2>
       <div className="space-y-2">
         {subscriptions.plans.map((plan) => (
-          <PlanButton key={plan.id} plan={plan} onSelect={setSelected} />
+          <PlanButton key={plan.id} plan={plan} onSelect={onSelectPlan} />
         ))}
       </div>
 
@@ -46,36 +38,12 @@ export function SubscriptionPlans({ subscriptions, promotions, checkoutNotice }:
           {promosOpen && (
             <div id="lista-promocoes" className="space-y-2">
               {promotions.plans.map((plan) => (
-                <PlanButton key={plan.id} plan={plan} onSelect={setSelected} />
+                <PlanButton key={plan.id} plan={plan} onSelect={onSelectPlan} />
               ))}
             </div>
           )}
         </div>
       )}
-
-      <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="rounded-3xl sm:max-w-sm">
-          <DialogHeader>
-            <DialogTitle>{checkoutNotice.title}</DialogTitle>
-            <DialogDescription>{checkoutNotice.description}</DialogDescription>
-          </DialogHeader>
-          {selected && (
-            <p className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3 text-sm">
-              <span>{selected.label}</span>
-              <span className="font-semibold">{formatPrice(selected.price)}</span>
-            </p>
-          )}
-          <DialogFooter>
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              className="w-full rounded-full bg-primary px-6 py-2.5 font-medium text-primary-foreground hover:bg-primary-hover"
-            >
-              {checkoutNotice.closeLabel}
-            </button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </section>
   );
 }
