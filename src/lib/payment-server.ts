@@ -26,7 +26,6 @@ export async function supabaseRequest<T>(
     ...init,
     headers: {
       apikey: secret,
-      Authorization: `Bearer ${secret}`,
       "Content-Type": "application/json",
       ...init.headers,
     },
