@@ -80,7 +80,7 @@ function Index() {
         <div className="rounded-[1.75rem] border border-border bg-card shadow-card">
           <div
             aria-label="Marca d'água da Isa"
-            className="flex h-12 w-full items-center justify-end rounded-t-[1.75rem] bg-card pr-4 sm:h-14 sm:pr-5"
+            className="flex h-12 w-full items-center justify-start rounded-t-[1.75rem] bg-card pl-4 sm:h-14 sm:pl-5"
           >
             <img
               src="/images/Captura%20de%20tela%202026-12-22%20184512.png"
