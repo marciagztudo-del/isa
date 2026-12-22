@@ -77,11 +77,11 @@ function Index() {
   return (
     <div className="min-h-screen bg-background px-3 py-4 sm:py-8">
       <main className="mx-auto flex max-w-[45rem] flex-col gap-4">
-        <div className="relative rounded-[1.75rem] border border-border bg-card shadow-card">
-          <img
-            src="/images/Captura%20de%20tela%202026-12-22%20184512.png"
-            alt="Imagem decorativa da Isa"
-            className="pointer-events-none absolute right-3 top-3 z-30 h-auto w-16 max-w-[18%] object-contain drop-shadow-lg sm:right-4 sm:top-4 sm:w-20"
+        <div className="overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-card">
+          <div
+            aria-label="Marca d'água da Isa"
+            role="img"
+            className="h-14 w-full bg-card bg-[url('/images/Captura%20de%20tela%202026-12-22%20184512.png')] bg-[length:auto_2.25rem] bg-no-repeat bg-[position:right_1rem_center] sm:h-16 sm:bg-[length:auto_2.75rem] sm:bg-[position:right_1.25rem_center]"
           />
           <ProfileHeader profile={site.profile} stats={site.stats} />
           <SubscriptionPlans
