@@ -77,7 +77,7 @@ export const site: SiteContent = {
 
   tabs: {
     posts: { label: "Postagens", count: 3 },
-    media: { label: "Mídias", count: 8 },
+    media: { label: "Mídias", count: 11 },
   },
 
   filters: {
@@ -105,7 +105,10 @@ export const site: SiteContent = {
     { id: "m6", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/media.mp4" },
     { id: "m7", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/8763348802703887324.mp4" },
     { id: "m8", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-8250632768517109073.mp4" },
-    { id: "m9", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-7260278940219467121.mp4" },
+    { id: "m9", kind: "video", access: "livre", video: "/images/-7260278940219467121.mp4" },
+    { id: "m10", kind: "video", access: "livre", video: "/images/-5993285197860578551.mp4" },
+    { id: "m11", kind: "video", access: "livre", video: "/images/-653708554459369380.mp4" },
+    { id: "m12", kind: "video", access: "livre", video: "/images/613117516326134692.mp4" },
   ],
 
   // Postagens do feed. locked: true esconde a imagem atrás do cadeado.
