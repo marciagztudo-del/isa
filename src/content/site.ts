@@ -78,7 +78,7 @@ export const site: SiteContent = {
 
   tabs: {
     posts: { label: "Postagens", count: 3 },
-    media: { label: "Mídias", count: 9 },
+    media: { label: "Mídias", count: 8 },
   },
 
   filters: {
@@ -99,15 +99,14 @@ export const site: SiteContent = {
    * - image: obrigatório apenas para itens "livre"
    */
   media: [
-    { id: "m1", kind: "foto", access: "livre", image: { src: media1, alt: "Isadora tomando chimarrão na sacada" } },
-    { id: "m2", kind: "video", access: "assinantes" },
-    { id: "m3", kind: "foto", access: "livre", image: { src: media2, alt: "Isadora caminhando entre os vinhedos" } },
-    { id: "m4", kind: "foto", access: "assinantes" },
-    { id: "m5", kind: "video", access: "pago" },
-    { id: "m6", kind: "foto", access: "livre", image: { src: media3, alt: "Mesa de café da manhã" } },
-    { id: "m7", kind: "video", access: "assinantes" },
-    { id: "m8", kind: "foto", access: "pago" },
-    { id: "m9", kind: "foto", access: "assinantes" },
+    { id: "m1", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350927_y.jpg", alt: "Foto 1" } },
+    { id: "m2", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350936_x.jpg", alt: "Foto 2" } },
+    { id: "m3", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350937_y.jpg", alt: "Foto 3" } },
+    { id: "m4", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350938_y.jpg", alt: "Foto 4" } },
+    { id: "m5", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350939_x.jpg", alt: "Foto 5" } },
+    { id: "m6", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/media.mp4" },
+    { id: "m7", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/8763348802703887324.mp4" },
+    { id: "m8", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-8250632768517109073.mp4" },
   ],
 
   // Postagens do feed. locked: true esconde a imagem atrás do cadeado.
