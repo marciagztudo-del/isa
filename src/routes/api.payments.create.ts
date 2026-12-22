@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { jsonResponse, PAYMENT_PLANS, supabaseRequest, type PaymentPlanId } from "@/lib/payment-server";
+import { getSmokePayApiKey, jsonResponse, PAYMENT_PLANS, supabaseRequest, type PaymentPlanId } from "@/lib/payment-server";
 
 type SmokePayResponse = {
   success?: boolean;
@@ -35,8 +35,12 @@ export const Route = createFileRoute("/api/payments/create")({
           return jsonResponse({ error: "Plano inválido." }, 400);
         }
 
-        const apiKey = process.env.SMOKEPAY_API_KEY;
-        if (!apiKey) return jsonResponse({ error: "A integração de pagamento ainda não está configurada no servidor." }, 503);
+        let apiKey: string;
+        try {
+          apiKey = getSmokePayApiKey();
+        } catch {
+          return jsonResponse({ error: "A integração de pagamento ainda não está configurada no servidor." }, 503);
+        }
 
         const plan = PAYMENT_PLANS[planId as PaymentPlanId];
         const externalId = crypto.randomUUID();
