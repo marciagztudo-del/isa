@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import type { SiteContent } from "@/content/types";
 import { Lock } from "lucide-react";
 
@@ -11,6 +12,12 @@ export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel, o
   }
 
   const orderedPosts = [...posts].sort((a, b) => Number(b.video === "/images/upload.mp4") - Number(a.video === "/images/upload.mp4"));
+  const handleMediaKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onUnlock();
+    }
+  };
 
   return (
     <ul className="divide-y divide-border">
@@ -24,7 +31,14 @@ export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel, o
             </div>
           </div>
           {(post.image || post.video) && (
-            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label={`${lockedLabel}. ${unlockCta}`}
+              onClick={onUnlock}
+              onKeyDown={handleMediaKeyDown}
+              className="relative aspect-[4/3] cursor-pointer overflow-hidden bg-muted"
+            >
               {post.video ? (
                 <video src={post.video} muted autoPlay loop playsInline preload="metadata" className="size-full scale-105 object-cover blur-[3px]" />
               ) : (
@@ -32,12 +46,12 @@ export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel, o
               )}
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-black/25 p-5">
                 <Lock className="size-14 text-white drop-shadow" strokeWidth={2.2} aria-hidden />
-                <button type="button" onClick={onUnlock} className="rounded-full bg-accent px-7 py-3 text-sm font-bold text-accent-foreground shadow-lg transition-transform hover:scale-[1.02]">
+                <span className="rounded-full bg-accent px-7 py-3 text-sm font-bold text-accent-foreground shadow-lg">
                   🔒 Desbloquear Conteúdo
-                </button>
+                </span>
                 <span className="sr-only">{lockedLabel}</span>
               </div>
-              {post.video && <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">▶ Vídeo</span>}
+              {post.video && <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">▶ Vídeo</span>}
             </div>
           )}
           <p className="px-4 py-4 text-[0.95rem] leading-relaxed text-foreground/90 sm:px-6">{post.text}</p>
