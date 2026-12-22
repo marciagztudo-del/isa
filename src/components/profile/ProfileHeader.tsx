@@ -25,11 +25,6 @@ export function ProfileHeader({ profile, stats }: Props) {
           fetchPriority="high"
           className="size-full object-cover"
         />
-        <img
-          src="/images/Captura%20de%20tela%202026-12-22%20184512.png"
-          alt="Imagem decorativa da Isa"
-          className="absolute right-3 top-3 z-10 h-auto w-14 max-w-[18%] object-contain drop-shadow-md sm:right-4 sm:top-4 sm:w-16"
-        />
       </div>
 
       <div className="px-4 sm:px-6">
