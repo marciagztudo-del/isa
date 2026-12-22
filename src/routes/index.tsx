@@ -76,7 +76,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background px-3 py-4 sm:py-8">
-      <main className="mx-auto flex max-w-[52rem] flex-col gap-4">
+      <main className="mx-auto flex max-w-[45rem] flex-col gap-4">
         <div className="rounded-[1.75rem] border border-border bg-card shadow-card">
           <div
             aria-label="Marca d'água da Isa"
