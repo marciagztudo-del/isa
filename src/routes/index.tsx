@@ -63,7 +63,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { aba = "midias", filtro = "todos" } = Route.useSearch();
+  const { aba = "postagens", filtro = "todos" } = Route.useSearch();
 
   return (
     <div className="min-h-screen bg-background px-3 py-4 sm:py-8">
@@ -99,7 +99,7 @@ function Index() {
           )}
         </div>
 
-        {aba === "postagens" && <FrequentlyAskedQuestions />}
+        <FrequentlyAskedQuestions />
       </main>
 
       <footer className="mx-auto mt-8 max-w-[45rem] pb-4 text-center text-xs text-muted-foreground">
