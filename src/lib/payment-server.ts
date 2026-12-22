@@ -1,3 +1,5 @@
+declare const process: { env: Record<string, string | undefined> };
+
 const SUPABASE_URL = "https://ilblikzxxjzicjwfijqk.supabase.co";
 const TELEGRAM_ACCESS_URL = "https://t.me/confirmacaodeidad3_bot?start=go";
 
