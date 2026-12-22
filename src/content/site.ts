@@ -1,0 +1,140 @@
+/**
+ * CONTEÚDO DO SITE
+ * ----------------
+ * Tudo o que aparece na página (textos, fotos, botões, links, planos e mídias)
+ * é definido aqui. Para alterar o site, edite este arquivo; os componentes em
+ * src/components/profile apenas exibem o que está configurado abaixo.
+ *
+ * Imagens: coloque o arquivo na pasta indicada e ajuste o import.
+ *   src/assets/images/perfil  -> foto de perfil
+ *   src/assets/images/capa    -> banner de capa
+ *   src/assets/images/midias  -> fotos da grade e das postagens
+ */
+import avatarImage from "@/assets/images/perfil/avatar.jpg";
+import coverImage from "@/assets/images/capa/capa.jpg";
+import media1 from "@/assets/images/midias/midia-1.jpg";
+import media2 from "@/assets/images/midias/midia-2.jpg";
+import media3 from "@/assets/images/midias/midia-3.jpg";
+
+import type { SiteContent } from "./types";
+
+export const site: SiteContent = {
+  seo: {
+    title: "Isadora Gauchinha — Perfil exclusivo",
+    description:
+      "Perfil exclusivo de Isadora Gauchinha: fotos, vídeos e bastidores para assinantes.",
+  },
+
+  profile: {
+    name: "Isadora Gauchinha",
+    handle: "@isadoragauchinha",
+    verified: true,
+    avatar: { src: avatarImage, alt: "Foto de perfil de Isadora Gauchinha" },
+    cover: { src: coverImage, alt: "Colinas da Serra Gaúcha ao entardecer" },
+    bio: "Oi, meu amor 💕 Esse é o meu perfil exclusivo, com os conteúdos inéditos que não mostro nas redes. Aqui você acompanha de pertinho a minha rotina, os bastidores dos ensaios e tudo o que eu preparo só para quem assina. Vem comigo!",
+    readMoreLabel: "Ler mais",
+    readLessLabel: "Ler menos",
+  },
+
+  // Contadores exibidos ao lado da foto. icon: "fotos" | "videos" | "pagos" | "curtidas"
+  stats: [
+    { icon: "fotos", value: "128", label: "Fotos" },
+    { icon: "videos", value: "46", label: "Vídeos" },
+    { icon: "pagos", value: "12", label: "Conteúdos pagos" },
+    { icon: "curtidas", value: "12K", label: "Curtidas" },
+  ],
+
+  // Redes sociais. network: "instagram" | "x" | "tiktok". Remova uma linha para ocultar.
+  socials: [
+    { network: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
+    { network: "x", label: "X", href: "https://x.com/" },
+    { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/" },
+  ],
+
+  /**
+   * Planos de assinatura.
+   * - label / price: texto e valor do botão
+   * - color: "primary" (laranja) | "dark" (escuro) | "outline" (contorno)
+   * - href: se preenchido, o botão abre esse link. Se vazio, abre o aviso
+   *   configurado em "checkoutNotice" (pagamento dentro do site, em preparação).
+   */
+  subscriptions: {
+    title: "Assinaturas",
+    plans: [{ id: "1-mes", label: "1 mês", price: 29.9, color: "primary", href: "" }],
+  },
+  promotions: {
+    title: "Promoções",
+    plans: [
+      { id: "3-meses", label: "3 meses (15% off)", price: 76.25, color: "primary", href: "" },
+      { id: "6-meses", label: "6 meses (30% off)", price: 125.58, color: "primary", href: "" },
+    ],
+  },
+  checkoutNotice: {
+    title: "Assinatura em preparação",
+    description:
+      "O pagamento por aqui ainda está sendo configurado. Em breve você poderá assinar este plano diretamente no site.",
+    closeLabel: "Entendi",
+  },
+
+  tabs: {
+    posts: { label: "Postagens", count: 3 },
+    media: { label: "Mídias", count: 9 },
+  },
+
+  filters: {
+    todos: "Todos",
+    fotos: "Fotos",
+    videos: "Vídeos",
+    pagos: "Pagos",
+  },
+
+  lockedLabel: "Conteúdo para assinantes",
+  unlockCta: "Assinar para desbloquear",
+  emptyLabel: "Nada por aqui ainda.",
+
+  /**
+   * Grade de mídias.
+   * - kind: "foto" | "video"
+   * - access: "livre" (visível a todos) | "assinantes" | "pago"
+   * - image: obrigatório apenas para itens "livre"
+   */
+  media: [
+    { id: "m1", kind: "foto", access: "livre", image: { src: media1, alt: "Isadora tomando chimarrão na sacada" } },
+    { id: "m2", kind: "video", access: "assinantes" },
+    { id: "m3", kind: "foto", access: "livre", image: { src: media2, alt: "Isadora caminhando entre os vinhedos" } },
+    { id: "m4", kind: "foto", access: "assinantes" },
+    { id: "m5", kind: "video", access: "pago" },
+    { id: "m6", kind: "foto", access: "livre", image: { src: media3, alt: "Mesa de café da manhã" } },
+    { id: "m7", kind: "video", access: "assinantes" },
+    { id: "m8", kind: "foto", access: "pago" },
+    { id: "m9", kind: "foto", access: "assinantes" },
+  ],
+
+  // Postagens do feed. locked: true esconde a imagem atrás do cadeado.
+  posts: [
+    {
+      id: "p1",
+      date: "20 de dezembro",
+      text: "Bom dia com chimarrão e sol na sacada ☀️ Hoje tem ensaio novo saindo para quem assina!",
+      image: { src: media1, alt: "Isadora tomando chimarrão na sacada" },
+      locked: false,
+    },
+    {
+      id: "p2",
+      date: "17 de dezembro",
+      text: "Bastidores do ensaio nos vinhedos. Ficou lindo demais — o álbum completo está liberado para assinantes 🍇",
+      locked: true,
+    },
+    {
+      id: "p3",
+      date: "12 de dezembro",
+      text: "Café da manhã caprichado antes de gravar. Qual conteúdo vocês querem ver esta semana?",
+      image: { src: media3, alt: "Mesa de café da manhã" },
+      locked: false,
+    },
+  ],
+
+  footer: {
+    text: "© 2026 Isadora Gauchinha. Todos os direitos reservados.",
+  },
+};

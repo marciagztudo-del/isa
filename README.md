@@ -1,29 +1,24 @@
-# Welcome to your Lovable project
+# Perfil exclusivo
 
-This project was built with [Lovable](https://lovable.dev).
+Página de perfil com assinaturas, postagens e grade de mídias.
 
-## Build with Lovable
+## Como editar
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+| O que mudar | Onde |
+| --- | --- |
+| Textos, nome, bio, contadores, redes sociais | `src/content/site.ts` |
+| Planos (texto, preço, cor, link de destino) | `src/content/site.ts` → `subscriptions` e `promotions` |
+| Postagens e itens da grade | `src/content/site.ts` → `posts` e `media` |
+| Foto de perfil | `src/assets/images/perfil/` |
+| Banner de capa | `src/assets/images/capa/` |
+| Fotos das mídias e postagens | `src/assets/images/midias/` |
+| Cores, fonte e sombras | `src/styles.css` (bloco `:root`) |
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+Para trocar uma imagem mantendo o mesmo nome de arquivo, basta substituir o arquivo.
+Para adicionar uma nova, coloque-a na pasta e importe-a no topo de `src/content/site.ts`.
 
-## Development
+## Estrutura
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- `src/content/` — conteúdo do site e seus tipos
+- `src/components/profile/` — blocos visuais reutilizáveis (cabeçalho, planos, abas, grade, feed)
+- `src/routes/index.tsx` — monta a página com os blocos acima

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All visible content (texts, images, buttons, links, plans, media, posts) lives in `src/content/site.ts`, typed by `src/content/types.ts`; components in `src/components/profile` only render props. Why: the owner must be able to swap anything without touching components.
+- Images are real files under `src/assets/images/<perfil|capa|midias>/` imported in `src/content/site.ts`, not CDN pointers. Why: the owner wants the GitHub repository to hold every image.
+- Colors, fonts and shadows are tokens in `src/styles.css`; button colors are chosen per item via a named variant in the content file. Why: palette changes happen in one place.
