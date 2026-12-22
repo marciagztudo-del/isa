@@ -77,7 +77,7 @@ export const site: SiteContent = {
 
   tabs: {
     posts: { label: "Postagens", count: 3 },
-    media: { label: "Mídias", count: 11 },
+    media: { label: "Mídias", count: 10 },
   },
 
   filters: {
@@ -99,13 +99,12 @@ export const site: SiteContent = {
    */
   media: [
     { id: "m2", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350936_x.jpg", alt: "Foto 2" } },
-    { id: "m3", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350937_y.jpg", alt: "Foto 3" } },
-    { id: "m4", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350938_y.jpg", alt: "Foto 4" } },
-    { id: "m5", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350939_x.jpg", alt: "Foto 5" } },
     { id: "m6", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/media.mp4" },
+    { id: "m3", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350937_y.jpg", alt: "Foto 3" } },
     { id: "m7", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/8763348802703887324.mp4" },
+    { id: "m4", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350938_y.jpg", alt: "Foto 4" } },
     { id: "m8", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-8250632768517109073.mp4" },
-    { id: "m9", kind: "video", access: "livre", video: "/images/-7260278940219467121.mp4" },
+    { id: "m5", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350939_x.jpg", alt: "Foto 5" } },
     { id: "m10", kind: "video", access: "livre", video: "/images/-5993285197860578551.mp4" },
     { id: "m11", kind: "video", access: "livre", video: "/images/-653708554459369380.mp4" },
     { id: "m12", kind: "video", access: "livre", video: "/images/613117516326134692.mp4" },
