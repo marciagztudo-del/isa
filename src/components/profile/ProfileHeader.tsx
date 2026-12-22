@@ -13,7 +13,6 @@ const statIcons: Record<StatIcon, typeof Lock> = {
 type Props = Pick<SiteContent, "profile" | "stats">;
 
 export function ProfileHeader({ profile, stats }: Props) {
-  const [expanded, setExpanded] = useState(false);
   const [liked, setLiked] = useState(false);
 
   return (
@@ -67,18 +66,9 @@ export function ProfileHeader({ profile, stats }: Props) {
           <p className="text-sm text-muted-foreground">{profile.handle}</p>
         </div>
 
-        <p className={`mt-2 text-[0.95rem] leading-snug ${expanded ? "" : "line-clamp-2"}`}>
+        <p className="mt-2 text-[0.95rem] leading-snug">
           {profile.bio}
         </p>
-        <button
-          type="button"
-          onClick={() => setExpanded((value) => !value)}
-          aria-expanded={expanded}
-          className="mt-1.5 text-sm font-medium text-accent-foreground hover:underline"
-        >
-          {expanded ? profile.readLessLabel : profile.readMoreLabel}
-        </button>
-
       </div>
     </header>
   );
