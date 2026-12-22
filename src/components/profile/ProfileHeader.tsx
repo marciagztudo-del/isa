@@ -79,7 +79,6 @@ export function ProfileHeader({ profile, stats }: Props) {
           {expanded ? profile.readLessLabel : profile.readMoreLabel}
         </button>
 
-}
       </div>
     </header>
   );
