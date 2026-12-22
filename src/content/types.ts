@@ -30,6 +30,7 @@ export type Post = {
   date: string;
   text: string;
   image?: ImageContent;
+  video?: string;
   locked: boolean;
 };
 
