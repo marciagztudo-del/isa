@@ -64,7 +64,7 @@ function MediaTile({ item, lockedLabel, unlockCta, onOpen }: { item: MediaItem; 
   if (item.access === "livre" && item.kind === "video" && item.video) {
     return (
       <button type="button" onClick={() => onOpen({ kind: "video", src: item.video! })} className="group block size-full overflow-hidden bg-black" aria-label="Reproduzir vídeo">
-        <video src={item.video} muted autoPlay loop playsInline preload="auto" className="size-full object-cover" />
+        <video src={item.video} muted playsInline preload="auto" className="size-full object-cover" />
         {badge}
       </button>
     );
