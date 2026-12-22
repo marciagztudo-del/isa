@@ -20,7 +20,8 @@ export function MediaGrid({ filters, filter, lockedLabel, unlockCta }: Props) {
       </nav>
       <ul className="grid grid-cols-3 gap-1 overflow-hidden rounded-b-[1.75rem]">
         {Array.from({ length: total }, (_, index) => {
-          const isVideo = filter === "videos" || (filter === "todos" && index % 3 !== 0);
+          const photoSlot = Math.floor(((index + 1) * 181) / 561) > Math.floor((index * 181) / 561);
+          const isVideo = filter === "videos" || (filter === "todos" && !photoSlot);
           const isVip = index % 3 === 2;
           return (
             <li key={`${filter}-${index}`} className="relative aspect-square">
