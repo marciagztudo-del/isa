@@ -78,7 +78,7 @@ export const site: SiteContent = {
   media: [],
 
   posts: [
-    { id: "p1", date: "22 de dezembro", text: "Um videozinho dos bastidores… 😈 O conteúdo completo está disponível para assinantes.", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/public/images/upload.mp4", locked: true },
+    { id: "p1", date: "22 de dezembro", text: "Um videozinho dos bastidores… 😈 O conteúdo completo está disponível para assinantes.", video: "/images/upload.mp4", locked: true },
     { id: "p2", date: "21 de dezembro", text: "Uma prévia especial para vocês… 💕 Assine para desbloquear o conteúdo completo!", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350937_y.jpg", alt: "Prévia de foto" }, locked: true },
     { id: "p3", date: "20 de dezembro", text: "Mais uma prévia exclusiva para matar a curiosidade. 🩷", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350936_x.jpg", alt: "Prévia de foto" }, locked: true },
     { id: "p4", date: "19 de dezembro", text: "Dá o play na prévia e desbloqueie o vídeo completo! 🔥", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/8763348802703887324.mp4", locked: true },
