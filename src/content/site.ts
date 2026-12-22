@@ -11,9 +11,6 @@
  *   src/assets/images/midias  -> fotos da grade e das postagens
  */
 import coverImage from "@/assets/images/capa/capa.jpg";
-import media1 from "@/assets/images/midias/midia-1.jpg";
-import media2 from "@/assets/images/midias/midia-2.jpg";
-import media3 from "@/assets/images/midias/midia-3.jpg";
 
 import type { SiteContent } from "./types";
 
