@@ -50,7 +50,6 @@ function Index() {
         <div className="rounded-[1.75rem] border border-border bg-card shadow-card">
           {aba === "midias" ? (
             <MediaGrid
-              media={site.media}
               filters={site.filters}
               filter={filtro}
               lockedLabel={site.lockedLabel}
