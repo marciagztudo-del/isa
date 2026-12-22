@@ -24,7 +24,7 @@ export const site: SiteContent = {
     handle: "@isadoragauchinha",
     verified: true,
     avatar: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350927_y.jpg?v=2", alt: "Foto de perfil de Isadora Gauchinha" },
-    cover: { src: "/images/photo_6149749481583350947_y.jpg", alt: "Foto de capa de Isadora Gauchinha" },
+    cover: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/public/images/photo_6149749481583350947_y.jpg?v=2", alt: "Foto de capa de Isadora Gauchinha" },
     bio: "Quer saber se minha bucetinha e meu cuzinho é rosa mesmo? 😈 🩷 Sᴇxᴏ ᴀɴᴀʟ 🌸 Vɪᴅᴇᴏs ᴄᴀsᴇɪʀᴏs 🩷 Fᴇᴛɪᴄʜᴇs 🌸 Gᴏᴢᴀɴᴅᴏ ɢᴏsᴛᴏsᴏ e MUITO MAISS",
     readMoreLabel: "Ler mais",
     readLessLabel: "Ler menos",
