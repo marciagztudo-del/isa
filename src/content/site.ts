@@ -30,25 +30,21 @@ export const site: SiteContent = {
     verified: true,
     avatar: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350927_y.jpg?v=2", alt: "Foto de perfil de Isadora Gauchinha" },
     cover: { src: coverImage, alt: "Colinas da Serra Gaúcha ao entardecer" },
-    bio: "Oi, meu amor 💕 Esse é o meu perfil exclusivo, com os conteúdos inéditos que não mostro nas redes. Aqui você acompanha de pertinho a minha rotina, os bastidores dos ensaios e tudo o que eu preparo só para quem assina. Vem comigo!",
+    bio: "Quer saber se minha bucetinha e meu cuzinho é rosa mesmo? 😈 🩷 Sᴇxᴏ ᴀɴᴀʟ 🌸 Vɪᴅᴇᴏs ᴄᴀsᴇɪʀᴏs 🩷 Fᴇᴛɪᴄʜᴇs 🌸 Gᴏᴢᴀɴᴅᴏ ɢᴏsᴛᴏsᴏ e MUITO MAISS",
     readMoreLabel: "Ler mais",
     readLessLabel: "Ler menos",
   },
 
   // Contadores exibidos ao lado da foto. icon: "fotos" | "videos" | "pagos" | "curtidas"
   stats: [
-    { icon: "fotos", value: "128", label: "Fotos" },
-    { icon: "videos", value: "46", label: "Vídeos" },
+    { icon: "fotos", value: "181", label: "Fotos" },
+    { icon: "videos", value: "380", label: "Vídeos" },
     { icon: "pagos", value: "12", label: "Conteúdos pagos" },
     { icon: "curtidas", value: "12K", label: "Curtidas" },
   ],
 
   // Redes sociais. network: "instagram" | "x" | "tiktok". Remova uma linha para ocultar.
-  socials: [
-    { network: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-    { network: "x", label: "X", href: "https://x.com/" },
-    { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/" },
-  ],
+  socials: [],
 
   /**
    * Planos de assinatura.
@@ -59,13 +55,13 @@ export const site: SiteContent = {
    */
   subscriptions: {
     title: "Assinaturas",
-    plans: [{ id: "1-mes", label: "1 mês", price: 29.9, color: "primary", href: "" }],
+    plans: [{ id: "1-mes", label: "1 mês", price: 19.9, color: "primary", href: "" }],
   },
   promotions: {
     title: "Promoções",
     plans: [
-      { id: "3-meses", label: "3 meses (15% off)", price: 76.25, color: "primary", href: "" },
-      { id: "6-meses", label: "6 meses (30% off)", price: 125.58, color: "primary", href: "" },
+      { id: "3-meses", label: "3 meses", price: 24.9, color: "primary", href: "" },
+      { id: "6-meses", label: "6 meses", price: 39.9, color: "primary", href: "" },
     ],
   },
   checkoutNotice: {
@@ -76,8 +72,8 @@ export const site: SiteContent = {
   },
 
   tabs: {
-    posts: { label: "Postagens", count: 3 },
-    media: { label: "Mídias", count: 10 },
+    posts: { label: "Postagens", count: 10 },
+    media: { label: "Mídias", count: 561 },
   },
 
   filters: {
@@ -97,41 +93,20 @@ export const site: SiteContent = {
    * - access: "livre" (visível a todos) | "assinantes" | "pago"
    * - image: obrigatório apenas para itens "livre"
    */
-  media: [
-    { id: "m2", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350936_x.jpg", alt: "Foto 2" } },
-    { id: "m6", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/media.mp4" },
-    { id: "m3", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350937_y.jpg", alt: "Foto 3" } },
-    { id: "m7", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/8763348802703887324.mp4" },
-    { id: "m4", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350938_y.jpg", alt: "Foto 4" } },
-    { id: "m8", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-8250632768517109073.mp4" },
-    { id: "m5", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350939_x.jpg", alt: "Foto 5" } },
-    { id: "m10", kind: "video", access: "livre", video: "/images/-5993285197860578551.mp4" },
-    { id: "m11", kind: "video", access: "livre", video: "/images/-653708554459369380.mp4" },
-    { id: "m12", kind: "video", access: "livre", video: "/images/613117516326134692.mp4" },
-  ],
+  // Os 10 arquivos enviados aparecem como postagens bloqueadas; a aba Mídias mostra a grade de prévias bloqueadas.
+  media: [],
 
-  // Postagens do feed. locked: true esconde a imagem atrás do cadeado.
   posts: [
-    {
-      id: "p1",
-      date: "20 de dezembro",
-      text: "Bom dia com chimarrão e sol na sacada ☀️ Hoje tem ensaio novo saindo para quem assina!",
-      image: { src: media1, alt: "Isadora tomando chimarrão na sacada" },
-      locked: false,
-    },
-    {
-      id: "p2",
-      date: "17 de dezembro",
-      text: "Bastidores do ensaio nos vinhedos. Ficou lindo demais — o álbum completo está liberado para assinantes 🍇",
-      locked: true,
-    },
-    {
-      id: "p3",
-      date: "12 de dezembro",
-      text: "Café da manhã caprichado antes de gravar. Qual conteúdo vocês querem ver esta semana?",
-      image: { src: media3, alt: "Mesa de café da manhã" },
-      locked: false,
-    },
+    { id: "p1", date: "22 de dezembro", text: "Uma prévia especial para vocês… 💕 Assine para desbloquear o conteúdo completo!", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350936_x.jpg", alt: "Prévia de foto" }, locked: true },
+    { id: "p2", date: "21 de dezembro", text: "Um videozinho dos bastidores… 😈 O conteúdo completo está disponível para assinantes.", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/media.mp4", locked: true },
+    { id: "p3", date: "20 de dezembro", text: "Mais uma prévia exclusiva para matar a curiosidade. 🩷", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350937_y.jpg", alt: "Prévia de foto" }, locked: true },
+    { id: "p4", date: "19 de dezembro", text: "Dá o play na prévia e desbloqueie o vídeo completo! 🔥", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/8763348802703887324.mp4", locked: true },
+    { id: "p5", date: "18 de dezembro", text: "Uma fotinho especial… O restante está liberado para assinantes. 🌸", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350938_y.jpg", alt: "Prévia de foto" }, locked: true },
+    { id: "p6", date: "17 de dezembro", text: "Prévia em vídeo! Assine para assistir sem bloqueio. 💗", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-8250632768517109073.mp4", locked: true },
+    { id: "p7", date: "16 de dezembro", text: "Mais um registro exclusivo para vocês. 😘", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350939_x.jpg", alt: "Prévia de foto" }, locked: true },
+    { id: "p8", date: "15 de dezembro", text: "Olha só um pedacinho do vídeo… Desbloqueie para ver completo! 🔒", video: "/images/-5993285197860578551.mp4", locked: true },
+    { id: "p9", date: "14 de dezembro", text: "Conteúdo novo chegando por aqui. Vem conferir! 🩷", video: "/images/-653708554459369380.mp4", locked: true },
+    { id: "p10", date: "13 de dezembro", text: "Uma última prévia para deixar gostinho de quero mais… 🌸", video: "/images/613117516326134692.mp4", locked: true },
   ],
 
   footer: {
