@@ -1,5 +1,6 @@
 import type { SiteContent } from "@/content/types";
-import { LockedPlaceholder, scrollToPlans } from "./LockedPlaceholder";
+import { Lock } from "lucide-react";
+import { scrollToPlans } from "./LockedPlaceholder";
 
 type Props = Pick<SiteContent, "posts" | "profile" | "lockedLabel" | "unlockCta" | "emptyLabel">;
 
@@ -11,44 +12,35 @@ export function PostFeed({ posts, profile, lockedLabel, unlockCta, emptyLabel }:
   return (
     <ul className="divide-y divide-border">
       {posts.map((post) => (
-        <li key={post.id} className="px-4 py-5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <img
-              src={profile.avatar.src}
-              alt=""
-              loading="lazy"
-              className="size-10 shrink-0 rounded-full object-cover"
-            />
+        <li key={post.id} className="px-0 py-0">
+          <div className="flex items-center gap-3 px-4 py-4 sm:px-6">
+            <img src={profile.avatar.src} alt="" loading="lazy" className="size-10 shrink-0 rounded-full object-cover" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{profile.name}</p>
+              <p className="truncate text-sm font-semibold">{profile.name}</p>
               <p className="text-xs text-muted-foreground">{post.date}</p>
             </div>
           </div>
-          <p className="mt-3 text-[0.95rem] leading-snug">{post.text}</p>
-
-          {post.locked ? (
-            <div className="mt-3 overflow-hidden rounded-2xl">
-              <div className="aspect-[16/9]">
-                <LockedPlaceholder label={lockedLabel} />
+          {(post.image || post.video) && (
+            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+              {post.video ? (
+                <video src={post.video} muted autoPlay loop playsInline preload="metadata" className="size-full scale-105 object-cover blur-[3px]" />
+              ) : (
+                <img src={post.image!.src} alt={post.image!.alt} loading="lazy" className="size-full scale-105 object-cover blur-[3px]" />
+              )}
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-black/25 p-5">
+                <Lock className="size-14 text-white drop-shadow" strokeWidth={2.2} aria-hidden />
+                <button type="button" onClick={scrollToPlans} className="rounded-full bg-accent px-7 py-3 text-sm font-bold text-accent-foreground shadow-lg transition-transform hover:scale-[1.02]">
+                  🔒 Desbloquear Conteúdo
+                </button>
+                <span className="sr-only">{lockedLabel}</span>
               </div>
-              <button
-                type="button"
-                onClick={scrollToPlans}
-                className="w-full bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground hover:bg-accent/70"
-              >
-                {unlockCta}
-              </button>
+              {post.video && <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">▶ Vídeo</span>}
             </div>
-          ) : (
-            post.image && (
-              <img
-                src={post.image.src}
-                alt={post.image.alt}
-                loading="lazy"
-                className="mt-3 aspect-[4/3] w-full rounded-2xl object-cover"
-              />
-            )
           )}
+          <p className="px-4 py-4 text-[0.95rem] leading-relaxed text-foreground/90 sm:px-6">{post.text}</p>
+          <div className="border-t border-border px-4 py-3 sm:px-6">
+            <button type="button" onClick={scrollToPlans} className="text-sm font-medium text-accent-foreground hover:underline">{unlockCta}</button>
+          </div>
         </li>
       ))}
     </ul>
