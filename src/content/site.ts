@@ -10,7 +10,6 @@
  *   src/assets/images/capa    -> banner de capa
  *   src/assets/images/midias  -> fotos da grade e das postagens
  */
-import avatarImage from "@/assets/images/perfil/avatar.jpg";
 import coverImage from "@/assets/images/capa/capa.jpg";
 import media1 from "@/assets/images/midias/midia-1.jpg";
 import media2 from "@/assets/images/midias/midia-2.jpg";
@@ -29,7 +28,7 @@ export const site: SiteContent = {
     name: "Isadora Gauchinha",
     handle: "@isadoragauchinha",
     verified: true,
-    avatar: { src: avatarImage, alt: "Foto de perfil de Isadora Gauchinha" },
+    avatar: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350927_y.jpg", alt: "Foto de perfil de Isadora Gauchinha" },
     cover: { src: coverImage, alt: "Colinas da Serra Gaúcha ao entardecer" },
     bio: "Oi, meu amor 💕 Esse é o meu perfil exclusivo, com os conteúdos inéditos que não mostro nas redes. Aqui você acompanha de pertinho a minha rotina, os bastidores dos ensaios e tudo o que eu preparo só para quem assina. Vem comigo!",
     readMoreLabel: "Ler mais",
@@ -99,7 +98,6 @@ export const site: SiteContent = {
    * - image: obrigatório apenas para itens "livre"
    */
   media: [
-    { id: "m1", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350927_y.jpg", alt: "Foto 1" } },
     { id: "m2", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350936_x.jpg", alt: "Foto 2" } },
     { id: "m3", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350937_y.jpg", alt: "Foto 3" } },
     { id: "m4", kind: "foto", access: "livre", image: { src: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/photo_6149749481583350938_y.jpg", alt: "Foto 4" } },
@@ -107,6 +105,7 @@ export const site: SiteContent = {
     { id: "m6", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/media.mp4" },
     { id: "m7", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/8763348802703887324.mp4" },
     { id: "m8", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-8250632768517109073.mp4" },
+    { id: "m9", kind: "video", access: "livre", video: "https://raw.githubusercontent.com/marciagztudo-del/isa/main/-7260278940219467121.mp4" },
   ],
 
   // Postagens do feed. locked: true esconde a imagem atrás do cadeado.
