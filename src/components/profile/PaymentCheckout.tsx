@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, Copy, LoaderCircle, QrCode } from "lucide-react";
-import { toast } from "sonner";
 
 import {
   Dialog,
@@ -34,6 +33,8 @@ export function PaymentCheckout({ open, onOpenChange, plans, initialPlan }: Prop
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("pending");
   const [error, setError] = useState("");
+  const [telegramUrl, setTelegramUrl] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -42,6 +43,8 @@ export function PaymentCheckout({ open, onOpenChange, plans, initialPlan }: Prop
       setStatus("pending");
       setError("");
       setLoading(false);
+      setTelegramUrl("");
+      setCopied(false);
     }
   }, [open, initialPlan]);
 
@@ -55,9 +58,7 @@ export function PaymentCheckout({ open, onOpenChange, plans, initialPlan }: Prop
         const result = (await response.json()) as { status?: string; telegramUrl?: string };
         if (active && result.status) {
           setStatus(result.status);
-          if (result.status === "paid" && result.telegramUrl) {
-            setPayment((current) => current ? { ...current, pixCopyPaste: current.pixCopyPaste } : current);
-          }
+          if (result.status === "paid" && result.telegramUrl) setTelegramUrl(result.telegramUrl);
         }
       } catch {
         // Uma falha temporária de consulta não altera o estado do pagamento.
@@ -71,25 +72,12 @@ export function PaymentCheckout({ open, onOpenChange, plans, initialPlan }: Prop
     };
   }, [payment?.externalId, status]);
 
-  const [telegramUrl, setTelegramUrl] = useState("");
-
-  useEffect(() => {
-    if (!payment || status !== "paid") return;
-    let active = true;
-    fetch(`/api/payments/status/${payment.externalId}`, { cache: "no-store" })
-      .then((response) => response.json())
-      .then((result: { telegramUrl?: string }) => {
-        if (active && result.telegramUrl) setTelegramUrl(result.telegramUrl);
-      })
-      .catch(() => undefined);
-    return () => { active = false; };
-  }, [payment?.externalId, status]);
-
   const createPayment = async () => {
     if (!selectedPlan) return;
     setLoading(true);
     setError("");
     setTelegramUrl("");
+    setCopied(false);
     try {
       const response = await fetch("/api/payments/create", {
         method: "POST",
@@ -111,9 +99,9 @@ export function PaymentCheckout({ open, onOpenChange, plans, initialPlan }: Prop
     if (!payment) return;
     try {
       await navigator.clipboard.writeText(payment.pixCopyPaste);
-      toast.success("Código PIX copiado!");
+      setCopied(true);
     } catch {
-      toast.error("Não foi possível copiar. Selecione e copie o código PIX.");
+      setError("Não foi possível copiar automaticamente. Selecione e copie o código PIX.");
     }
   };
 
@@ -165,13 +153,17 @@ export function PaymentCheckout({ open, onOpenChange, plans, initialPlan }: Prop
             <div className="space-y-2">
               <p className="text-sm font-medium">PIX copia e cola</p>
               <textarea readOnly value={payment.pixCopyPaste} className="min-h-24 w-full resize-none rounded-xl border bg-background p-3 text-xs" />
-              <button type="button" onClick={copyPix} className="flex w-full items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold">
-                <Copy className="size-4" /> Copiar código PIX
+              <button type="button" onClick={() => void copyPix()} className="flex w-full items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold">
+                <Copy className="size-4" /> {copied ? "Código PIX copiado!" : "Copiar código PIX"}
               </button>
             </div>
             <div className="flex items-center justify-center gap-2 rounded-xl bg-muted p-3 text-sm">
-              <LoaderCircle className="size-4 animate-spin" />
-              {status === "paid" ? "Pagamento confirmado" : "Aguardando confirmação do pagamento…"}
+              {status === "expired" || status === "cancelled" ? null : <LoaderCircle className="size-4 animate-spin" />}
+              {status === "expired"
+                ? "Este PIX expirou. Gere um novo pagamento."
+                : status === "cancelled"
+                  ? "Este pagamento foi cancelado. Gere um novo PIX."
+                  : "Aguardando confirmação do pagamento…"}
             </div>
             <p className="text-center text-xs text-muted-foreground">O link do Telegram será liberado aqui somente depois da confirmação do pagamento.</p>
           </div>
